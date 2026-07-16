@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Love</title>
+<style>
+body{margin:0;display:flex;justify-content:center;align-items:center;height:100vh;background:linear-gradient(135deg,#ff4f81,#ffb6d5);font-family:Arial;overflow:hidden}
+.card{background:rgba(255,255,255,.18);padding:35px;border-radius:20px;text-align:center;backdrop-filter:blur(8px)}
+h1,h2,#msg,#sub{color:#fff}button{padding:12px 28px;border-radius:30px;border:none;font-size:18px;cursor:pointer}
+#yes{background:#fff;color:#e91e63}#no{position:fixed;background:#333;color:#fff}
+#msg,#sub{display:none}#msg{font-size:30px;font-weight:bold}#sub{font-size:18px}
+.heart{position:fixed;animation:f 4s linear forwards}@keyframes f{to{transform:translateY(-110vh);opacity:0}}
+</style></head><body><div class='card'><h1>I LOVE YOU ❤️</h1><h2 id='t'></h2><button id='yes'>YES</button></div><button id='no'>NO</button><div style='position:fixed;text-align:center'><div id='msg'>💖 You Just Made My World Beautiful! 🌍❤️</div><div id='sub'>From this moment, every heartbeat whispers your name... ❤️</div></div>
+<script>
+let s="Will You Accept My Love?",i=0;setInterval(()=>{if(i<=s.length)t.textContent=s.slice(0,i++)},80);
+function mv(){no.style.left=Math.random()*(innerWidth-80)+'px';no.style.top=Math.random()*(innerHeight-40)+'px'};mv();no.onmouseover=mv;
+yes.onclick=()=>{msg.style.display='block';sub.style.display='block';for(let i=0;i<120;i++){let h=document.createElement('div');h.className='heart';h.innerHTML='❤️';h.style.left=Math.random()*innerWidth+'px';h.style.top=innerHeight+'px';h.style.fontSize=(18+Math.random()*24)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),4000);}}
+</script></body></html>
